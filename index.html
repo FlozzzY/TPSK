@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Колледж | Календарь и работодатели</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Колледж: дизайн календаря и партнёры</h1>
+        <section>
+            <h2><i class="fas fa-calendar-alt" style="color: #333;"></i> Календарь 2026 — варианты дизайна</h2>
+            <div class="calendar-showcase">
+                <div class="calendar-card">
+                    <div class="calendar-preview v1">
+                        <div class="photo-zone">📸</div>
+                        <div class="slogan">Твоё пространство возможностей</div>
+                        <div class="logo-year">
+                            <span class="logo"><i class="logo-icon"></i> КОЛЛЕДЖ</span>
+                            <span class="year">2026</span>
+                        </div>
+                    </div>
+                    <div class="calendar-footer">Классика • фотостудия</div>
+                </div>
+                <div class="calendar-card">
+                    <div class="calendar-preview v2">
+                        <div class="photo-zone">🎓👥</div>
+                        <div class="slogan">Учись сегодня — лидируй завтра</div>
+                        <div class="logo-year">
+                            <span class="logo"><i class="logo-icon"></i> КОЛЛЕДЖ</span>
+                            <span class="year">2026</span>
+                        </div>
+                    </div>
+                    <div class="calendar-footer">Динамика • студенты</div>
+                </div>
+                <div class="calendar-card">
+                    <div class="calendar-preview v3">
+                        <div class="photo-zone">🏛️✨</div>
+                        <div class="slogan">Профессионалы начинаются здесь</div>
+                        <div class="logo-year">
+                            <span class="logo"><i class="logo-icon"></i> КОЛЛЕДЖ</span>
+                            <span class="year">2026</span>
+                        </div>
+                    </div>
+                    <div class="calendar-footer">Традиции • корпуса</div>
+                </div>
+                <!-- Новый, четвёртый вариант календаря -->
+                <div class="calendar-card">
+                    <div class="calendar-preview v4">
+                        <div class="photo-zone">💡🚀</div>
+                        <div class="slogan">Создавай будущее сегодня</div>
+                        <div class="logo-year">
+                            <span class="logo"><i class="logo-icon"></i> КОЛЛЕДЖ</span>
+                            <span class="year">2026</span>
+                        </div>
+                    </div>
+                    <div class="calendar-footer">Цифра • инновации</div>
+                </div>
+            </div>
+        </section>
+
+        <section style="margin-top: 3rem;">
+            <h2><i class="fas fa-briefcase" style="color: #333;"></i> Работодатели-партнёры</h2>
+
+            <div class="controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Поиск компании...">
+                    <button id="searchBtn"><i class="fas fa-search"></i> Найти</button>
+                </div>
+                <div class="filter-tags" id="filterTagsContainer">
+                </div>
+            </div>
+
+            <div class="cards-grid" id="cardsGrid"></div>
+        </section>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content" id="modalContent">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const employers = [
+                {
+                    id: 1,
+                    name: "ТехноСтрой",
+                    logo: "ТС",
+                    shortDesc: "Строительная компания полного цикла",
+                    description: "Крупнейший застройщик региона. Реализует жилые и коммерческие проекты.",
+                    site: "https://tehnostroy.ru",
+                    vk: "https://vk.com/tehnostroy",
+                    specialties: ["Строительство", "Архитектура", "Проектирование"],
+                    rating: 4.8,
+                    mission: "Создаём комфортную городскую среду",
+                    vacancies: ["Инженер ПТО", "Мастер СМР", "Разнорабочий"],
+                    reviews: ["Отличная компания для практики", "Хорошие наставники"]
+                },
+                {
+                    id: 2,
+                    name: "МедЦентр",
+                    logo: "МЦ",
+                    shortDesc: "Сеть многопрофильных клиник",
+                    description: "Современное медицинское оборудование, забота о пациентах.",
+                    site: "https://medcentr.ru",
+                    vk: "https://vk.com/medcentr",
+                    specialties: ["Медицина", "Сестринское дело", "Фармация"],
+                    rating: 4.6,
+                    mission: "Здоровье каждой семьи",
+                    vacancies: ["Медсестра", "Администратор", "Лаборант"],
+                    reviews: ["Дружный коллектив", "Возможность совмещать с учёбой"]
+                },
+                {
+                    id: 3,
+                    name: "IT-Академия",
+                    logo: "IT",
+                    shortDesc: "Образовательный центр и IT-компания",
+                    description: "Разработка ПО и курсы для начинающих специалистов.",
+                    site: "https://it-academy.ru",
+                    vk: "https://vk.com/itacademy",
+                    specialties: ["Программирование", "Кибербезопасность", "Дизайн"],
+                    rating: 5.0,
+                    mission: "Делаем IT доступным",
+                    vacancies: ["Стажёр-разработчик", "Тестировщик", "Ментор"],
+                    reviews: ["Крутые проекты", "Гибкий график"]
+                },
+                {
+                    id: 4,
+                    name: "Гостиница Уют",
+                    logo: "ГУ",
+                    shortDesc: "Отель 4* в центре города",
+                    description: "Гостеприимство и высокий сервис.",
+                    site: "https://hotel-uyut.ru",
+                    vk: "https://vk.com/hoteluyut",
+                    specialties: ["Гостиничное дело", "Туризм", "Ресторанный сервис"],
+                    rating: 4.3,
+                    mission: "Создаём атмосферу домашнего уюта",
+                    vacancies: ["Портье", "Горничная", "Официант"],
+                    reviews: ["Интернациональные гости", "Чаевые"]
+                },
+                {
+                    id: 5,
+                    name: "АгроХолдинг",
+                    logo: "АХ",
+                    shortDesc: "Сельскохозяйственное предприятие",
+                    description: "Выращивание и переработка экологически чистой продукции.",
+                    site: "https://agroholding.ru",
+                    vk: "https://vk.com/agroholding",
+                    specialties: ["Агрономия", "Ветеринария", "Механизация"],
+                    rating: 4.5,
+                    mission: "Земля — наше будущее",
+                    vacancies: ["Агроном", "Тракторист", "Зоотехник"],
+                    reviews: ["Работа на свежем воздухе", "Стабильность"]
+                },
+                {
+                    id: 6,
+                    name: "Логистик-Сервис",
+                    logo: "ЛС",
+                    shortDesc: "Транспортная компания",
+                    description: "Перевозки по России и СНГ, складские услуги.",
+                    site: "https://logistic-service.ru",
+                    vk: "https://vk.com/logisticservice",
+                    specialties: ["Логистика", "Транспорт", "Склад"],
+                    rating: 4.4,
+                    mission: "Доставляем надёжно",
+                    vacancies: ["Кладовщик", "Диспетчер", "Водитель"],
+                    reviews: ["Молодой коллектив", "Карьерный рост"]
+                }
+            ];
+
+            let currentFilterSpecialty = null;
+            let currentSearchQuery = '';
+
+            function getAllSpecialties() {
+                const allSpecs = employers.flatMap(e => e.specialties);
+                return [...new Set(allSpecs)].sort();
+            }
+
+            function renderFilters() {
+                const container = document.getElementById('filterTagsContainer');
+                const specialties = getAllSpecialties();
+                let html = '<span class="filter-tag ' + (currentFilterSpecialty === null ? 'active' : '') + '" data-spec="all">Все</span>';
+                specialties.forEach(spec => {
+                    html += `<span class="filter-tag ${currentFilterSpecialty === spec ? 'active' : ''}" data-spec="${spec}">${spec}</span>`;
+                });
+                container.innerHTML = html;
+
+                document.querySelectorAll('.filter-tag').forEach(tag => {
+                    tag.addEventListener('click', (e) => {
+                        const spec = tag.dataset.spec;
+                        currentFilterSpecialty = spec === 'all' ? null : spec;
+                        renderFilters();
+                        filterAndRenderCards();
+                    });
+                });
+            }
+
+            function filterAndRenderCards() {
+                let filtered = employers;
+
+                if (currentSearchQuery.trim() !== '') {
+                    const q = currentSearchQuery.toLowerCase();
+                    filtered = filtered.filter(e => 
+                        e.name.toLowerCase().includes(q) || 
+                        e.shortDesc.toLowerCase().includes(q) ||
+                        e.description.toLowerCase().includes(q)
+                    );
+                }
+
+                if (currentFilterSpecialty) {
+                    filtered = filtered.filter(e => e.specialties.includes(currentFilterSpecialty));
+                }
+
+                renderCards(filtered);
+            }
+
+            function renderCards(companies) {
+                const grid = document.getElementById('cardsGrid');
+                if (!companies.length) {
+                    grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:3rem; background:#f0f0f0; border-radius:8px; border:1px solid #ddd;">Нет компаний по заданным критериям</div>';
+                    return;
+                }
+
+                let html = '';
+                companies.forEach(emp => {
+                    const fullStars = Math.floor(emp.rating);
+                    const halfStar = (emp.rating - fullStars) >= 0.5 ? 1 : 0;
+                    const emptyStars = 5 - fullStars - halfStar;
+                    let starsHtml = '';
+                    for (let i=0; i<fullStars; i++) starsHtml += '<span class="star-filled">★</span>';
+                    if (halfStar) starsHtml += '<span class="star-filled">½</span>';
+                    for (let i=0; i<emptyStars; i++) starsHtml += '<span class="star-empty">★</span>';
+
+                    html += `
+                        <div class="employer-card" data-id="${emp.id}">
+                            <div class="card-header">
+                                <div class="card-logo">${emp.logo}</div>
+                                <div class="card-title">${emp.name}</div>
+                            </div>
+                            <div class="card-body">
+                                <div class="card-desc">${emp.shortDesc}</div>
+                                <div class="specialties">
+                                    ${emp.specialties.map(s => `<span class="spec-tag">${s}</span>`).join('')}
+                                </div>
+                                <div class="rating">${starsHtml} (${emp.rating})</div>
+                            </div>
+                            <div class="card-footer">
+                                <button class="details-btn" data-id="${emp.id}">Подробнее</button>
+                                <div class="social-icons">
+                                    <a href="${emp.site}" target="_blank"><i class="fas fa-globe"></i></a>
+                                    <a href="${emp.vk}" target="_blank"><i class="fab fa-vk"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                grid.innerHTML = html;
+
+                document.querySelectorAll('.details-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const id = parseInt(btn.dataset.id);
+                        const company = employers.find(c => c.id === id);
+                        if (company) openModal(company);
+                    });
+                });
+            }
+
+            function openModal(company) {
+                const modalBody = document.getElementById('modalBody');
+                const fullStars = Math.floor(company.rating);
+                const halfStar = (company.rating - fullStars) >= 0.5 ? 1 : 0;
+                const emptyStars = 5 - fullStars - halfStar;
+                let starsHtml = '';
+                for (let i=0; i<fullStars; i++) starsHtml += '<span class="star-filled">★</span>';
+                if (halfStar) starsHtml += '<span class="star-filled">½</span>';
+                for (let i=0; i<emptyStars; i++) starsHtml += '<span class="star-empty">★</span>';
+
+                const reviewsHtml = company.reviews.map(r => `<div class="review"><i class="fas fa-quote-left" style="color:#666;"></i> ${r}</div>`).join('');
+
+                modalBody.innerHTML = `
+                    <div class="modal-header">
+                        <div class="modal-logo">${company.logo}</div>
+                        <div class="modal-title">
+                            <h3>${company.name}</h3>
+                            <p>${company.shortDesc}</p>
+                        </div>
+                    </div>
+                    <div class="modal-section">
+                        <h4>О компании</h4>
+                        <p>${company.description}</p>
+                    </div>
+                    <div class="modal-section">
+                        <h4>Миссия и ценности</h4>
+                        <p>${company.mission}</p>
+                    </div>
+                    <div class="modal-section">
+                        <h4>Рейтинг</h4>
+                        <div style="font-size:1.6rem;">${starsHtml} (${company.rating})</div>
+                    </div>
+                    <div class="modal-section">
+                        <h4>Актуальные вакансии</h4>
+                        <div class="vacancies-list">
+                            ${company.vacancies.map(v => `<span class="vacancy-item">${v}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="modal-section">
+                        <h4>Отзывы</h4>
+                        ${reviewsHtml}
+                    </div>
+                    <div class="modal-section">
+                        <h4>Оставить отзыв</h4>
+                        <form class="feedback-form" id="feedbackForm">
+                            <input type="text" placeholder="Ваше имя" required>
+                            <textarea rows="3" placeholder="Ваш отзыв..." required></textarea>
+                            <button type="submit">Отправить</button>
+                        </form>
+                    </div>
+                `;
+
+                document.getElementById('modalOverlay').classList.add('active');
+
+                document.getElementById('feedbackForm')?.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    alert('Спасибо за отзыв! (демо)');
+                    e.target.reset();
+                });
+            }
+
+            document.getElementById('modalClose').addEventListener('click', () => {
+                document.getElementById('modalOverlay').classList.remove('active');
+            });
+            document.getElementById('modalOverlay').addEventListener('click', (e) => {
+                if (e.target === document.getElementById('modalOverlay')) {
+                    document.getElementById('modalOverlay').classList.remove('active');
+                }
+            });
+
+            document.getElementById('searchBtn').addEventListener('click', () => {
+                const input = document.getElementById('searchInput');
+                currentSearchQuery = input.value;
+                filterAndRenderCards();
+            });
+            document.getElementById('searchInput').addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') {
+                    currentSearchQuery = e.target.value;
+                    filterAndRenderCards();
+                }
+            });
+
+            renderFilters();
+            filterAndRenderCards();
+        })();
+    </script>
+    <style>
+        .filter-tag { user-select: none; }
+        .cards-grid { transition: all 0.3s; }
+        .employer-card .social-icons a { text-decoration: none; }
+        .modal-overlay .social-icons a { color: #333; margin-right: 0.8rem; }
+    </style>
+</body>
+</html>
